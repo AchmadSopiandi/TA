@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Sparepart Motor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">MOTORPARTS STORE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="hero text-center text-white d-flex align-items-center">
+        <div class="container">
+            <h1>Sistem Manajemen Sparepart Motor</h1>
+            <p>Kelola data sparepart, stok, dan kategori dengan mudah dan terstruktur</p>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Total Sparepart</h5>
+                        <h2>45</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Stok Tersedia</h5>
+                        <h2>230</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5> Hampir Habis</h5>
+                        <h2>8</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h3 class="mb-4">Daftar Sparepart</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <img src="assets/oli_mesin.jpg" class="card-img-top"/>
+                    <div class="card-body">
+                        <h5 class="card-title">Oli Mesin</h5>
+                        <p class="card-text">Harga: Rp 75.000</p>
+                        <p class="card-text">Stok: 25</p>
+                        <button class="btn btn-primary">Detail</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <img src="assets/kampas_rem.jpg" class="card-img-top"/>
+                    <div class="card-body">
+                        <h5 class="card-title">Kampas Rem</h5>
+                        <p class="card-text">Harga: Rp 50.000</p>
+                        <p class="card-text">Stok: 15</p>
+                        <button class="btn btn-primary">Detail</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <img src="assets/busi.jpg" class="card-img-top"/>
+                    <div class="card-body">
+                        <h5 class="card-title">Busi Motor</h5>
+                        <p class="card-text">Harga: Rp 35.000</p>
+                        <p class="card-text">Stok: 40</p>
+                        <button class="btn btn-primary">Detail</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 mb-5">
+        <h3 class="mb-4">Tambah Sparepart</h3>
+        <div class="card p-4">
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Nama Sparepart</label>
+                    <input type="text" class="form-control" placeholder="Masukkan nama sparepart" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Harga</label>
+                    <input type="number" class="form-control" placeholder="Masukkan harga" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Jumlah Stok</label>
+                    <input type="number" class="form-control" placeholder="Masukkan jumlah stok" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-select" required>
+                        <option value="">Pilih Kategori</option>
+                        <option>Mesin</option>
+                        <option>Kelistrikan</option>
+                        <option>Body</option>
+                        <option>Aksesoris</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3">© 2026 Sistem Manajemen Sparepart Motor</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
