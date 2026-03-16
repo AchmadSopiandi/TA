@@ -1,147 +1,129 @@
-document.addEventListener("DOMContentLoaded", function () {
+const btnTheme = document.getElementById('btn-theme');
+const body = document.body;
 
-    /* ========================= */
-    /*        DARK MODE          */
-    /* ========================= */
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+    btnTheme.innerText = "Mode Terang";
+}
 
-    const btnTheme = document.getElementById("btn-theme");
+btnTheme.addEventListener('click', function () {
+    body.classList.toggle('dark-mode');
 
-    if (btnTheme) {
-        if (localStorage.getItem("theme") === "dark") {
-            document.body.classList.add("dark-mode");
-            btnTheme.innerText = "Mode Terang";
-        }
-
-        btnTheme.addEventListener("click", function () {
-            document.body.classList.toggle("dark-mode");
-
-            if (document.body.classList.contains("dark-mode")) {
-                localStorage.setItem("theme", "dark");
-                btnTheme.innerText = "Mode Terang";
-            } else {
-                localStorage.removeItem("theme");
-                btnTheme.innerText = "Mode Gelap";
-            }
-        });
+    if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        btnTheme.innerText = "Mode Terang";
+    } else {
+        localStorage.removeItem('theme');
+        btnTheme.innerText = "Mode Gelap";
     }
+});
 
+function aktifkanTombolBeli() {
+    const tombolBeli = document.querySelectorAll('.btn-detail');
+    tombolBeli.forEach(function (button) {
+        button.replaceWith(button.cloneNode(true));
+    });
 
-    /* ========================= */
-    /*           BELI            */
-    /* ========================= */
-
-    document.querySelectorAll(".btn-detail").forEach(function (btn) {
-
-        btn.addEventListener("click", function () {
-
-            const card = btn.closest(".card-body");
-            const stokText = card.querySelector(".stok-text");
-            let stok = parseInt(stokText.innerText.replace("Stok: ", ""));
+    const tombolBaru = document.querySelectorAll('.btn-detail');
+    tombolBaru.forEach(function (button) {
+        button.addEventListener('click', function (e) {
+            const cardBody = e.target.closest('.card-body');
+            const stokElement = cardBody.querySelector('.stok-text');
+            let stok = parseInt(stokElement.innerText.replace("Stok: ", ""));
 
             if (stok > 0) {
                 stok--;
-                stokText.innerText = "Stok: " + stok;
-
-                const namaProduk = card.querySelector(".card-title").innerText;
-                alert("Berhasil membeli " + namaProduk);
+                stokElement.innerText = "Stok: " + stok;
+                const namaBarang = cardBody.querySelector('.card-title').innerText;
+                alert("Berhasil membeli " + namaBarang);
             } else {
                 alert("Stok Habis!");
-                btn.disabled = true;
+                e.target.disabled = true;
+                e.target.innerText = "Habis";
             }
-
         });
-
     });
+}
+
+aktifkanTombolBeli();
 
 
-    /* ========================= */
-    /*      WISHLIST SYSTEM      */
-    /* ========================= */
+// Wishlist/Keranjang Section 
+document.addEventListener('DOMContentLoaded', function () {
+    // Ambil wishlist dari sessionStorage atau buat array baru
+    let wishlist = JSON.parse(sessionStorage.getItem("wishlist")) || [];
+    sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
 
-    function getWishlist() {
-        const data = sessionStorage.getItem("wishlist");
-        return data ? JSON.parse(data) : [];
-    }
-
-    function saveWishlist(data) {
-        sessionStorage.setItem("wishlist", JSON.stringify(data));
-    }
-
+    // Update jumlah wishlist di badge header
     function updateWishlistCount() {
-        const wishlist = getWishlist();
-        const badge = document.getElementById("wishlist-count");
-        if (badge) {
-            badge.innerText = wishlist.length;
-        }
+        document.getElementById('wishlist-count').innerText = wishlist.length;
     }
 
-    window.tampilkanWishlist = function () {
+    // Simpan wishlist ke sessionStorage
+    function simpanWishlist() {
+        sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
+    }
 
-        const daftar = document.getElementById("daftar-wishlist");
+    // Render isi wishlist di modal, tiap item ada tombol hapus
+    function tampilkanWishlist() {
+        const daftar = document.getElementById('daftar-wishlist');
         daftar.innerHTML = "";
-
-        const wishlist = getWishlist();
-
-        if (wishlist.length === 0) {
-            const li = document.createElement("li");
-            li.className = "list-group-item text-center";
-            li.innerText = "Wishlist kosong";
+        wishlist.forEach(function (item, idx) {
+            const li = document.createElement('li');
+            li.className = "list-group-item d-flex justify-content-between align-items-center";
+            li.innerHTML = `
+                <span>${item}</span>
+                <button class="btn btn-sm btn-danger btn-remove-wishlist" data-idx="${idx}">Hapus</button>
+            `;
             daftar.appendChild(li);
-            return;
-        }
-
-        wishlist.forEach(function (item, index) {
-
-            const li = document.createElement("li");
-            li.className =
-                "list-group-item d-flex justify-content-between align-items-center";
-
-            const span = document.createElement("span");
-            span.innerText = item;
-
-            const btnHapus = document.createElement("button");
-            btnHapus.className = "btn btn-sm btn-danger";
-            btnHapus.innerText = "Hapus";
-
-            btnHapus.addEventListener("click", function () {
-                hapusItem(index);
-            });
-
-            li.appendChild(span);
-            li.appendChild(btnHapus);
-            daftar.appendChild(li);
-
         });
-    };
+        // Pasang event listener untuk tombol hapus pada setiap item
+        daftar.querySelectorAll('.btn-remove-wishlist').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                const idx = parseInt(e.target.getAttribute('data-idx'));
+                hapusItemWishlist(idx);
+            });
+        });
+    }
 
-    function hapusItem(index) {
-        const wishlist = getWishlist();
-        wishlist.splice(index, 1);
-        saveWishlist(wishlist);
+    // Hapus satu item wishlist berdasarkan index
+    function hapusItemWishlist(idx) {
+        wishlist.splice(idx, 1);
+        simpanWishlist();
         updateWishlistCount();
         tampilkanWishlist();
     }
 
-    document.querySelectorAll(".btn-wishlist").forEach(function (btn) {
+    // Hapus semua isi wishlist
+    function hapusWishlist() {
+        wishlist = [];
+        simpanWishlist();
+        updateWishlistCount();
+        tampilkanWishlist();
+    }
 
-        btn.addEventListener("click", function () {
+    // Tambahkan item ke wishlist jika belum ada
+    function tambahWishlist(nama) {
+        if (wishlist.includes(nama)) {
+            alert(nama + " sudah ada di Wishlist!");
+            return;
+        }
+        wishlist.push(nama);
+        simpanWishlist();
+        updateWishlistCount();
+        alert(nama + " ditambahkan ke Wishlist");
+    }
 
-            const card = btn.closest(".card-body");
-            const namaProduk =
-                card.querySelector(".card-title").innerText;
-
-            const wishlist = getWishlist();
-            wishlist.push(namaProduk);
-
-            saveWishlist(wishlist);
-            updateWishlistCount();
-
-            alert(namaProduk + " ditambahkan ke Wishlist");
-
+    // Event tombol wishlist pada setiap card
+    document.querySelectorAll('.btn-wishlist').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            let nama = e.target.closest('.card-body')
+                .querySelector('.card-title').innerText;
+            tambahWishlist(nama);
         });
-
     });
 
-    updateWishlistCount();
-
+    // Ekspor fungsi ke global agar bisa dipanggil dari HTML
+    window.tampilkanWishlist = tampilkanWishlist;
+    window.hapusWishlist = hapusWishlist;
 });
