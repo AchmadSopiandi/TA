@@ -84,8 +84,13 @@ session_start();
     </div>
 
     <!-- DAFTAR SPAREPART -->
-    <div class="container mt-5">
-        <h3 class="mb-4">Daftar Sparepart Motor</h3>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Daftar Sparepart Motor</h3>
+    <a href="{{ route('products') }}" class="btn btn-primary">
+        Lihat Semua Produk >>>
+    </a>
+</div>
+</div>
         <div class="row" id="container-barang">
 
             <div class="col-md-4 mb-4">
